@@ -66,7 +66,8 @@ def get_group(group_id):
         members = conn.execute(
             "SELECT name FROM members WHERE group_id = ? ORDER BY position", (group_id,)
         ).fetchall()
-        return {"id": row["id"], "name": row["name"], "participants": [item["name"] for item in members]}
+        names = [item["name"] for item in members]
+        return {"id": row["id"], "name": row["name"], "participants": names}
     finally:
         conn.close()
 
@@ -100,7 +101,8 @@ def list_expenses(group_id):
         expenses = []
         for row in rows:
             shares = conn.execute(
-                "SELECT name FROM expense_shares WHERE expense_id = ? ORDER BY position", (row["id"],)
+                "SELECT name FROM expense_shares WHERE expense_id = ? ORDER BY position",
+                (row["id"],),
             ).fetchall()
             expenses.append(
                 {

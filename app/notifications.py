@@ -7,5 +7,6 @@ def format_summary(group_name, transfers):
         return group_name + " is settled"
     bits = [group_name]
     for transfer in transfers:
-        bits.append(transfer["from"] + " pays " + transfer["to"] + " " + currency + " " + transfer["amount"])
+        line = f"{transfer['from']} pays {transfer['to']} {currency} {transfer['amount']}"
+        bits.append(line)
     return " | ".join(bits)
